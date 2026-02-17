@@ -5,7 +5,7 @@
 }
 
 body {
-    background-image: url('../assets/jokenpo.png');
+    background-image: url('assets/jokenpo.png');
     background-size: cover;
     /* cobre toda a tela */
     display: flex;
