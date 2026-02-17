@@ -1,0 +1,69 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-image: url('../assets/jokenpo.png');
+    background-size: cover;
+    /* cobre toda a tela */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-position: center;
+    /* centraliza */
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    /* efeito parallax leve */
+    min-height: 100vh;
+
+}
+
+.conteiner {
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+}
+.buttons {
+    margin: 30px 0;
+    display: flex;
+    gap: 40px;
+}
+button {
+    padding: 10px;
+    font-size: 50px;
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    transition: opacity 0.5s ease-in-out;
+}
+button:hover {
+    opacity: 0.7;
+}
+#pedra {
+background-color: #640303 ;
+}
+#papel {
+background-color: #136403;
+}
+#tesoura {
+background-color: #645503;
+}
+p {
+    font-weight: bold;
+    margin-bottom: 10px;
+
+}
+.score span {
+    color: chartreuse;
+
+}
+.machine-score span {
+    color: #f70d0d;
+}
