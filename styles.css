@@ -1,26 +1,28 @@
+/* Reset geral */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+/* Body com background e centralização */
 body {
     background-image: url('assets/jokenpo.png');
     background-size: cover;
-    /* cobre toda a tela */
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
     display: flex;
     justify-content: center;
     align-items: center;
-    background-position: center;
-    /* centraliza */
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    /* efeito parallax leve */
     min-height: 100vh;
-
+    font-family: Arial, sans-serif;
+    transition: background-color 0.5s ease, color 0.5s ease;
 }
 
-.conteiner {
+/* Container geral */
+.container {
     padding: 20px;
     background-color: #ffffff;
     border-radius: 10px;
@@ -28,42 +30,224 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    transition: background-color 0.5s ease, color 0.5s ease, box-shadow 0.5s ease;
+}
 
+/* Botão para trocar tema */
+#toggle-theme {
+    margin-bottom: 15px;
+    padding: 8px 16px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background-color: #444;
+    color: #fff;
+    transition: background-color 0.3s ease;
 }
+
+#toggle-theme:hover {
+    background-color: #666;
+}
+
+/* Indicador de rodada */
+.round-indicator {
+    font-weight: bold;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+/* Botões das jogadas */
 .buttons {
-    margin: 30px 0;
+    margin: 20px 0;
     display: flex;
-    gap: 40px;
+    gap: 30px;
+    justify-content: center;
+    width: 100%;
 }
+
 button {
     padding: 10px;
     font-size: 50px;
     cursor: pointer;
     border: none;
     border-radius: 10px;
-    transition: opacity 0.5s ease-in-out;
+    transition: opacity 0.5s ease-in-out, transform 0.1s ease;
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
 }
+
 button:hover {
     opacity: 0.7;
 }
+
+button:active {
+    transform: scale(0.95);
+}
+
+/* Cores específicas dos botões */
 #pedra {
-background-color: #640303 ;
+    background-color: #640303;
+    color: white;
 }
 #papel {
-background-color: #136403;
+    background-color: #136403;
+    color: white;
 }
 #tesoura {
-background-color: #645503;
+    background-color: #645503;
+    color: white;
 }
+
+/* Parágrafos de pontuação e resultado */
 p {
     font-weight: bold;
     margin-bottom: 10px;
-
+    text-align: center;
 }
+
+/* Span colorido nas pontuações */
 .score span {
     color: chartreuse;
-
 }
+
 .machine-score span {
     color: #f70d0d;
+}
+
+/* Resultado do jogo */
+.result {
+    margin-top: 15px;
+    font-size: 1.3rem;
+    min-height: 2em;
+}
+
+/* Área de dicas */
+.tips {
+    margin-top: 20px;
+    font-style: italic;
+    color: #555;
+    text-align: center;
+    min-height: 1.5em;
+}
+
+/* Área de conquistas (oculta inicialmente) */
+.conquista {
+    background-color: gold;
+    padding: 10px;
+    border-radius: 5px;
+    margin-top: 15px;
+    text-align: center;
+    font-weight: bold;
+    animation: glow 1.5s infinite alternate;
+    display: none;
+}
+
+/* Animação de brilho para conquistas */
+@keyframes glow {
+    from {
+        box-shadow: 0 0 5px gold;
+    }
+    to {
+        box-shadow: 0 0 20px gold;
+    }
+}
+
+/* Efeitos de vitória e derrota no container */
+.container.victory {
+    border: 5px solid #4CAF50;
+    animation: pulse 1s ease-in-out 2;
+}
+
+.container.defeat {
+    border: 5px solid #f44336;
+    animation: pulse 1s ease-in-out 2;
+}
+
+/* Animação pulse */
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.2);
+    }
+    50% {
+        box-shadow: 0 0 10px 5px rgba(0, 0, 0, 0.4);
+    }
+}
+
+/* Responsividade para telas pequenas */
+@media (max-width: 480px) {
+    body {
+        background-attachment: scroll;
+    }
+
+    .buttons {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    button {
+        font-size: 40px;
+        width: 100%;
+        max-width: 280px;
+        height: 60px;
+    }
+
+    .container {
+        padding: 15px;
+        max-width: 320px;
+    }
+
+    #toggle-theme {
+        width: 100%;
+        max-width: 320px;
+    }
+}
+
+/* Tema escuro */
+body.dark-theme {
+    background-color: #121212;
+    color: #eee;
+    background-image: none;
+}
+
+body.dark-theme .container {
+    background-color: #333;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+body.dark-theme #toggle-theme {
+    background-color: #bbb;
+    color: #121212;
+}
+
+body.dark-theme #toggle-theme:hover {
+    background-color: #ddd;
+}
+.confetti-piece {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background-color: gold;
+    opacity: 0.9;
+    animation: fall 3s linear forwards;
+    z-index: 9999;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
 }
